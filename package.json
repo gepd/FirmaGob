@@ -4,8 +4,13 @@
   "description": "Firma documentos con plataforma Firma.Gob del gobierno Chile",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "prepublish": "tsc",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc",
+    "prepack": "npm run build",
     "release": "dotenv release-it"
   },
   "author": "Guillermo Parraguez",
@@ -43,10 +48,14 @@
   },
   "homepage": "https://github.com/gepd/FirmaGob#readme",
   "release-it": {
+    "hooks": {
+      "after:bump": "npm run build"
+    },
     "github": {
       "release": true
     },
     "git": {
+      "addUntrackedFiles": true,
       "changelog": "git log --pretty=format:\"* %s (%h)\" ${from}...${to}"
     }
   }
