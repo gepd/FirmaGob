@@ -1,15 +1,22 @@
 {
   "compilerOptions": {
-    "target": "ES5",
+    "target": "ES2015",
     "module": "commonjs",
+    "moduleResolution": "bundler",
     "skipLibCheck": true,
     "sourceMap": false,
     "esModuleInterop": true,
+    "strict": false,
     "removeComments": true,
+    "rootDir": "./src",
     "outDir": "dist",
-    "baseUrl": ".",
     "declaration": true,
-    "allowJs": true
+    "allowJs": true,
+    "noEmitOnError": true,
+    "paths": {
+      "firma-gob": ["./src/index.ts"],
+      "*": ["./*"]
+    }
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]
