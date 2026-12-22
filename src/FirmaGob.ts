@@ -70,7 +70,7 @@ export class FirmaGob {
   private secret = "27a216342c744f89b7b82fa290519ba0";
   private files: FileProps[] = [];
 
-  constructor() {}
+  constructor() { }
 
   /**
    * Modifica los parametros de configuración de la librería
@@ -107,6 +107,10 @@ export class FirmaGob {
    * guión ni tampoco el dígito verificador
    */
   setRun(run: string) {
+    if (this.run && this.run !== run) {
+      this.files = [];
+    }
+
     this.run = run;
   }
 
@@ -283,10 +287,14 @@ export class FirmaGob {
   }
 
   async signFiles(otp?: string): Promise<FileOutputProps> {
-    return this.sign({ files: this.files }, otp);
+    const files = this.files;
+    this.files = [];
+    return this.sign({ files }, otp);
   }
 
   async signHashes(otp?: string): Promise<HashOutputProps> {
-    return this.sign({ hashes: this.files }, otp);
+    const hashes = this.files;
+    this.files = [];
+    return this.sign({ hashes }, otp);
   }
 }
