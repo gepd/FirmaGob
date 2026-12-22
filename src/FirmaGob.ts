@@ -261,7 +261,7 @@ export class FirmaGob {
 
     const headers: HeadersInit = { "Content-Type": "application/json" };
 
-    if (this.purpose === Purpose.ATENDIDO) {
+    if (otp && this.purpose === Purpose.ATENDIDO) {
       headers.OTP = otp;
     }
 
