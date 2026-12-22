@@ -16,10 +16,11 @@
     "pdf-lib-incremental-save": "^1.17.4"
   },
   "devDependencies": {
-    "@types/node": "^24.1.0",
-    "@types/node-fetch": "^2.6.2",
-    "dotenv-cli": "^7.4.1",
-    "release-it": "^19.0.3"
+    "@types/node": "^26.6.12",
+    "@types/node-fetch": "^2.6.13",
+    "dotenv-cli": "^11.1.0",
+    "release-it": "^21.3.0",
+    "typescript": "^7.1.2"
   },
   "keywords": [
     "firma",
