@@ -34,6 +34,8 @@ const { FirmaGob, File } = new FirmaGob();
 
 const gob = new FirmaGob();
 
+gob.setRun("xxxxxxxx"); // este método limpia la lista de archivos, llámala antes de agregarlos
+
 const remote = await File.fromRemote("linkToPdf");
 gob.addPDF(remote.base64, remote.checksum); // agrega pdf
 
@@ -61,6 +63,8 @@ luego ya puedes ejecutar `node tuarchivo.js`
 const { FirmaGob, File } = new FirmaGob();
 
 const gob = new FirmaGob();
+
+gob.setRun("xxxxxxxx"); // este método limpia la lista de archivos, llámala antes de agregarlos
 
 const hash = await File.fromRemoteToHash("linkToPdf"); // agrega hash
 gob.addHash(hash);
@@ -98,7 +102,7 @@ gob.setConfig(config: { entity: string, api_token: string, secret: string, envit
 
 ### setRun
 
-Modifica el RUN identificador del firmante
+Modifica el RUN identificador del firmante, este método elimina la lista de archivos, utilízala antes de cargar cualquier archivo.
 
 - **run** identificador del titular de firma, no debe contener puntos, guión ni tampoco el dígito verificador
 
@@ -369,6 +373,10 @@ const main = async () => {
   const gob = new FirmaGob();
   const pdf = new PDF();
   const file = new File();
+
+  // define el RUN con el que vas a firmar
+  gob.setRun("xxxxxxxx");
+
 
   // Leer archivos
   const signatureImagen = File.readFile("./signature.png");

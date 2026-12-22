@@ -49,6 +49,7 @@ class FirmaGob {
     setRun(run) {
         if (this.run && this.run !== run) {
             this.files = [];
+            console.warn("Se ha limpiado la lista de archivos debido a que se ha modificado el run, utiliza setRun antes de agregar archivos para evitar perderlos");
         }
         this.run = run;
     }

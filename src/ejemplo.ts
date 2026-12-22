@@ -27,6 +27,11 @@ const main = async () => {
   const gob = new FirmaGob();
   const pdf = new PDF();
 
+  // Debes llamar a setRun antes de agregar cualquier
+  // archivo, de lo contrario se limpiará la lista de archivos y se perderán
+  // gob.setRun("xxxxxxxx");
+
+
   // Leer archivos
   const signatureImagen = File.readFile("./signature.png");
   const pdfBuffer = File.readFile("./Testing PDF.pdf");

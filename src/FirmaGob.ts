@@ -107,7 +107,10 @@ export class FirmaGob {
    * guión ni tampoco el dígito verificador
    */
   setRun(run: string) {
-    if (this.run && this.run !== run) {
+    if (this.run && this.run !== run && this.files.length > 0) {
+      console.warn(
+        "Se ha limpiado la lista de archivos debido a que se ha modificado el run, utiliza setRun antes de agregar archivos para evitar perderlos"
+      );
       this.files = [];
     }
 
