@@ -12,7 +12,7 @@
   "license": "MIT",
   "dependencies": {
     "node-fetch": "2.6.7",
-    "node-signpdf": "git+https://github.com/gepd/node-signpdf#develop",
+    "node-signpdf": "github:gepd/node-signpdf#e556bab",
     "pdf-lib-incremental-save": "^1.17.4"
   },
   "devDependencies": {
